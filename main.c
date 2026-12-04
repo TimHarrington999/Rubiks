@@ -2,43 +2,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-/* #define RED 0
-#define WHITE 1
-#define BLUE 2
-#define YELLOW 3
-#define GREEN 4
-#define ORANGE 5 */
-
-#define WHITE 0
-#define RED 1
-#define BLUE 2
-#define ORANGE 3
-#define GREEN 4
-#define YELLOW 5
-
-#define DOWN 0
-#define RIGHT 1
-#define UP 2
-#define LEFT 3
-
-#define TRUE 0
-#define FALSE 1
-
-// cube representation, essentially consists of 6 2D arrays and a face adjacency matrix
-typedef struct cube {
-
-    // define a ptr variable to hold ptrs to each of the 6 faces for easier use
-    // oh baby a triple
-    int ***faces;
-
-    // define an adjacency matrix for easier computation later
-    int adj[6][4]; // first idx defines face, second idx defines adjacent faces
-    // 0 - down
-    // 1 - right
-    // 2 - up
-    // 3 - left
-    
-} cube;
+#include "main.h"
 
 // this method creates a new unscrambled cube
 // returns NULL on failure, cube on success
@@ -174,7 +138,7 @@ void PrintCube(cube *rubiks)
 }
 
 // performs a simple clockwise rotation of the given face
-int CWRotate(cube *rubiks, int face)
+void CWRotate(cube *rubiks, int face)
 {
     // first we need to rotate clockwise the positions of the blocks on the given face
     // Top-Down Example
@@ -208,13 +172,16 @@ int CWRotate(cube *rubiks, int face)
     // first, we'll copy over one of the face adjacent row over to the temp row
     int temp_row[3];
     
-    
+    for (int i = 0; i < 3; i++)
+    {
+
+    }
 
 
 }
 
 // performs a simple counter-clockwise rotation of the given face
-int CCWRotate(cube *rubiks, int face)
+void CCWRotate(cube *rubiks, int face)
 {
     // mhuahahahaha
     CWRotate(rubiks, face);
@@ -224,10 +191,16 @@ int CCWRotate(cube *rubiks, int face)
 
 // performs a double rotation of the given face, direction doesn't matter here
 // for implementation purposes, we will just use two clockwise rotations
-int DoubleRotate(cube *rubiks, int face)
+void DoubleRotate(cube *rubiks, int face)
 {
     CWRotate(rubiks, face);
     CWRotate(rubiks, face);
+}
+
+// returns int array representing three edge pieces on given side for the given face
+int* GetRow(cube* rubiks, int face, int side)
+{
+    
 }
 
 int main(void)
@@ -237,7 +210,7 @@ int main(void)
 
     PrintCube(rubiks);
 
-    CWRotate(rubiks, WHITE);
+    CWRotate(rubiks, YELLOW);
 
     PrintCube(rubiks);
 
