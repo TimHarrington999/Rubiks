@@ -48,5 +48,6 @@ void DoubleRotate(cube* rubiks, int face);
 Row GetRow(cube* rubiks, int face, int side);
 void SetRow(cube* rubiks, Row row, int face, int side);
 int GetAdjFaceDirection(cube* rubiks, int mainFace, int otherFace);
+char GetFaceChar(int face);
 
 int main();

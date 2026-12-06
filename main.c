@@ -114,25 +114,42 @@ void PrintCube(cube *rubiks)
     // first print the top face, this will be white
     for (int i = 0; i < 3; i++)
     {
-        printf("           \t[%d] [%d] [%d]\n", rubiks->faces[WHITE][i][0], rubiks->faces[WHITE][i][1], rubiks->faces[WHITE][i][2]);
+        printf("           \t[%c] [%c] [%c]\n",
+            GetFaceChar(rubiks->faces[WHITE][i][0]),
+            GetFaceChar(rubiks->faces[WHITE][i][1]),
+            GetFaceChar(rubiks->faces[WHITE][i][2]));
     }
     printf("\n");
 
     // then print the remaining 4 sides except for the bottom, green, red, blue, orange
     for (int i = 0; i < 3; i++)
     {
-        printf("[%d] [%d] [%d]\t[%d] [%d] [%d]\t[%d] [%d] [%d]\t[%d] [%d] [%d]\n", 
-            rubiks->faces[GREEN][i][0], rubiks->faces[GREEN][i][1], rubiks->faces[GREEN][i][2],
-            rubiks->faces[RED][i][0], rubiks->faces[RED][i][1], rubiks->faces[RED][i][2],
-            rubiks->faces[BLUE][i][0], rubiks->faces[BLUE][i][1], rubiks->faces[BLUE][i][2],
-            rubiks->faces[ORANGE][i][0], rubiks->faces[ORANGE][i][1], rubiks->faces[ORANGE][i][2]);
+        printf("[%c] [%c] [%c]\t[%c] [%c] [%c]\t[%c] [%c] [%c]\t[%c] [%c] [%c]\n", 
+            GetFaceChar(rubiks->faces[GREEN][i][0]),
+            GetFaceChar(rubiks->faces[GREEN][i][1]),
+            GetFaceChar(rubiks->faces[GREEN][i][2]),
+
+            GetFaceChar(rubiks->faces[RED][i][0]),
+            GetFaceChar(rubiks->faces[RED][i][1]),
+            GetFaceChar(rubiks->faces[RED][i][2]),
+
+            GetFaceChar(rubiks->faces[BLUE][i][0]),
+            GetFaceChar(rubiks->faces[BLUE][i][1]),
+            GetFaceChar(rubiks->faces[BLUE][i][2]),
+
+            GetFaceChar(rubiks->faces[ORANGE][i][0]),
+            GetFaceChar(rubiks->faces[ORANGE][i][1]),
+            GetFaceChar(rubiks->faces[ORANGE][i][2]));
     }
     printf("\n");
 
     // finally print the side on the bottom, yellow
     for (int i = 0; i < 3; i++)
     {
-        printf("           \t[%d] [%d] [%d]\n", rubiks->faces[YELLOW][i][0], rubiks->faces[YELLOW][i][1], rubiks->faces[YELLOW][i][2]);
+        printf("           \t[%c] [%c] [%c]\n",
+            GetFaceChar(rubiks->faces[YELLOW][i][0]),
+            GetFaceChar(rubiks->faces[YELLOW][i][1]),
+            GetFaceChar(rubiks->faces[YELLOW][i][2]));
     }
 
 }
@@ -296,6 +313,39 @@ int GetAdjFaceDirection(cube* rubiks, int mainFace, int otherFace)
     return retVal;
 }
 
+// Takes a int representing a colored face and returns the char for that color:
+// WHITE    - W
+// RED      - R
+// BLUE     - B
+// ORANGE   - O
+// GREEN    - G
+// YELLOW   - Y
+char GetFaceChar(int face)
+{
+    switch (face)
+    {
+        case WHITE:
+            return 'W';
+        
+        case RED:
+            return 'R';
+
+        case BLUE:
+            return 'B';
+
+        case ORANGE:
+            return 'O';
+        
+        case GREEN:
+            return 'G';
+
+        case YELLOW:
+            return 'Y';
+    }
+
+    return 'X'; // in case we get passed a garbage color value
+}
+
 int main(void)
 {
     // create an unscrambled cube
@@ -304,6 +354,10 @@ int main(void)
     PrintCube(rubiks);
 
     CWRotate(rubiks, YELLOW);
+
+    PrintCube(rubiks);
+
+    CWRotate(rubiks, BLUE);
 
     PrintCube(rubiks);
 
