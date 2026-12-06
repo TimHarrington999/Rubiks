@@ -13,6 +13,12 @@
 #define TRUE 0
 #define FALSE 1
 
+// Represents a single row (3 cubies) for a single face.
+// Currently only used as a return value for the GetRow function.
+typedef struct Row {
+    int arr[3];
+} Row;
+
 // cube representation, essentially consists of 6 2D arrays and a face adjacency matrix
 typedef struct cube {
 
@@ -22,10 +28,9 @@ typedef struct cube {
 
     // define an adjacency matrix for easier computation later
     int adj[6][4]; // first idx defines face, second idx defines adjacent faces
-    // 0 - down
-    // 1 - right
-    // 2 - up
-    // 3 - left
+    
+
+
     
 } cube;
 
@@ -40,6 +45,8 @@ void CCWRotate(cube* rubiks, int face);
 void DoubleRotate(cube* rubiks, int face);
 
 /* Helpers */
-int* GetRow(cube* rubiks, int face, int side);
+Row GetRow(cube* rubiks, int face, int side);
+void SetRow(cube* rubiks, Row row, int face, int side);
+int GetAdjFaceDirection(cube* rubiks, int mainFace, int otherFace);
 
 int main();

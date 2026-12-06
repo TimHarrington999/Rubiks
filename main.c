@@ -167,17 +167,34 @@ void CWRotate(cube *rubiks, int face)
         }
     }
 
-    // then we need to adjust the 4 neighboring faces to reflect the rotation, this is the tricky part
+    // then we need to adjust the 4 neighboring faces to reflect the rotation
+    int leftFace = rubiks->adj[face][LEFT];
+    int rightFace = rubiks->adj[face][RIGHT];
+    int upFace = rubiks->adj[face][UP];
+    int downFace = rubiks->adj[face][DOWN];
 
-    // first, we'll copy over one of the face adjacent row over to the temp row
-    int temp_row[3];
+    int DirFromLeftFace = GetAdjFaceDirection(rubiks, leftFace, face);
+    int DirFromRightFace = GetAdjFaceDirection(rubiks, rightFace, face);
+    int DirFromUpFace = GetAdjFaceDirection(rubiks, upFace, face);
+    int DirFromDownFace = GetAdjFaceDirection(rubiks, downFace, face);
+
+    // first, we'll copy over one of the left face adjacent row over to the temp row
+    Row leftFaceRow = GetRow(rubiks, leftFace, DirFromLeftFace);
     
-    for (int i = 0; i < 3; i++)
-    {
+    // move the Down face adj row over to the left face adjacent row
+    Row downFaceRow = GetRow(rubiks, downFace, DirFromDownFace);
+    SetRow(rubiks, downFaceRow, leftFace, DirFromLeftFace);
 
-    }
+    // move the Right face adj row over to the down face adjacent row
+    Row rightFaceRow = GetRow(rubiks, rightFace, DirFromRightFace);
+    SetRow(rubiks, rightFaceRow, downFace, DirFromDownFace);
 
+    // move the Up face adj row over to the right face adjacent row
+    Row upFaceRow = GetRow(rubiks, upFace, DirFromUpFace);
+    SetRow(rubiks, upFaceRow, rightFace, DirFromRightFace);
 
+    // finally move the left face row back into the top face adjacent row
+    SetRow(rubiks, leftFaceRow, upFace, DirFromUpFace);
 }
 
 // performs a simple counter-clockwise rotation of the given face
@@ -197,10 +214,86 @@ void DoubleRotate(cube *rubiks, int face)
     CWRotate(rubiks, face);
 }
 
-// returns int array representing three edge pieces on given side for the given face
-int* GetRow(cube* rubiks, int face, int side)
+// returns int array (via Row struct) representing three edge pieces on given side for the given face
+// The order is from left to right as related to the center piece of that face
+Row GetRow(cube* rubiks, int face, int side)
 {
-    
+    Row retRow;
+
+    switch (side)
+    {
+        case UP:
+            memcpy(retRow.arr, rubiks->faces[face][0], 3 * sizeof(int));
+            break;
+
+        case DOWN:
+            memcpy(retRow.arr, rubiks->faces[face][2], 3 * sizeof(int));
+            break;
+
+        case LEFT:
+            for (int i = 2; i >= 0; i--)
+            {
+                memcpy(&retRow.arr[2-i], &rubiks->faces[face][i][0], sizeof(int));
+            }
+            break;
+
+        case RIGHT:
+            for (int i = 2; i >= 0; i--)
+            {
+                memcpy(&retRow.arr[2-i], &rubiks->faces[face][i][2], sizeof(int));
+            }
+            break;
+    }
+
+    return retRow;
+}
+
+// Takes a Row struct and writes it to the given face at given side.
+// The order is from left to right as related to the center piece of that face
+void SetRow(cube* rubiks, Row row, int face, int side)
+{
+    switch (side)
+    {
+        case UP:
+            memcpy(rubiks->faces[face][0], row.arr, 3 * sizeof(int));
+            break;
+
+        case DOWN:
+            memcpy(rubiks->faces[face][2], row.arr, 3 * sizeof(int));
+            break;
+
+        case LEFT:
+            for (int i = 2; i >= 0; i--)
+            {
+                memcpy(&rubiks->faces[face][i][0], &row.arr[2-i], sizeof(int));
+            }
+            break;
+
+        case RIGHT:
+            for (int i = 2; i >= 0; i--)
+            {
+                memcpy(&rubiks->faces[face][i][2],&row.arr[2-i], sizeof(int));
+            }
+            break;
+    }
+}
+
+// Takes the mainFace and determines which direction (up, left, right, down) that
+// the otherFace is in relative to mainFace.
+// Returns -1 if the otherFace is not adjacent to the mainFace at all
+int GetAdjFaceDirection(cube* rubiks, int mainFace, int otherFace)
+{
+    int retVal = -1;
+    for (int i = 0; i < 4; i++)
+    {
+        if (rubiks->adj[mainFace][i] == otherFace)
+        {
+            retVal = i;
+            break;
+        }
+    }
+
+    return retVal;
 }
 
 int main(void)
